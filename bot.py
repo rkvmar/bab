@@ -296,7 +296,7 @@ def get_masked_code(user_id: int):
     return "".join(char if i == index else "?" for i, char in enumerate(CODE))
 
 
-@tasks.loop(minutes=1)
+@tasks.loop(minutes=0.3)
 async def rotate_code():
     global rotation
 
