@@ -11,6 +11,7 @@ import requests
 import time
 import csv
 import sqlite3
+import io
 
 load_dotenv()
 intents = discord.Intents.default()
@@ -109,6 +110,11 @@ async def help(interaction: discord.Interaction):
     embed.add_field(
         name="/code",
         value="?????",
+        inline=False,
+    )
+    embed.add_field(
+        name="/tcg start",
+        value="start a tcg game",
         inline=False,
     )
 
@@ -856,6 +862,102 @@ async def getteam(interaction: discord.Interaction, team: int):
 
 BAG_API = "https://financeapi.rkmr.dev"
 BAG_SITE = "https://finance.rkmr.dev"
+
+
+# --- TCG ---
+
+from tcg import new_game, render_board, board_description, BoardView, GAMES
+
+tcg_group = app_commands.Group(name="tcg", description="play the BAG TCG")
+tree.add_command(tcg_group)
+
+
+CHALLENGES = {}  # channel_id -> (message_id, challenger_id, challenger_name)
+
+
+class ChallengeView(discord.ui.View):
+    def __init__(self, channel_id, challenger_id, challenger_name):
+        super().__init__(timeout=300)
+        self.channel_id = channel_id
+        self.challenger_id = challenger_id
+        self.challenger_name = challenger_name
+        self.message_id = None
+
+    async def on_timeout(self):
+        if CHALLENGES.get(self.channel_id, (None,))[0] == self.message_id:
+            CHALLENGES.pop(self.channel_id, None)
+
+    @discord.ui.button(label="Challenge", style=discord.ButtonStyle.primary)
+    async def challenge_btn(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        active = CHALLENGES.get(interaction.channel_id)
+        if (
+            interaction.channel_id in GAMES
+            or not active
+            or active[0] != interaction.message.id
+        ):
+            return await interaction.response.send_message(
+                "this challenge is closed or there's already a game in this channel",
+                ephemeral=True,
+            )
+        if interaction.user.bot or interaction.user.id == self.challenger_id:
+            return await interaction.response.send_message(
+                "pick another player to challenge", ephemeral=True
+            )
+        CHALLENGES.pop(interaction.channel_id, None)
+        names = {
+            self.challenger_id: self.challenger_name,
+            interaction.user.id: interaction.user.display_name,
+        }
+        game = new_game(
+            interaction.channel_id,
+            [self.challenger_id, interaction.user.id],
+            names=names,
+        )
+        board = discord.File(io.BytesIO(render_board(game)), filename="board.png")
+        embed = discord.Embed(
+            title="TCG Game",
+            description=board_description(game),
+            color=discord.Color.green(),
+        )
+        embed.set_image(url="attachment://board.png")
+        await interaction.response.send_message(
+            f"TCG game started: <@{self.challenger_id}> vs {interaction.user.mention}",
+            embed=embed,
+            file=board,
+            view=BoardView(game),
+        )
+        game.message_id = (await interaction.original_response()).id
+        try:
+            await interaction.message.delete()
+        except discord.HTTPException:
+            pass
+
+
+@tcg_group.command(name="start", description="start a TCG game in this channel")
+async def tcg_start(interaction: discord.Interaction):
+    if interaction.channel_id in GAMES:
+        return await interaction.response.send_message(
+            "there's already a game in this channel", ephemeral=True
+        )
+    if interaction.channel_id in CHALLENGES:
+        return await interaction.response.send_message(
+            "there's already an open challenge in this channel", ephemeral=True
+        )
+    view = ChallengeView(
+        interaction.channel_id, interaction.user.id, interaction.user.display_name
+    )
+    await interaction.response.send_message(
+        f"{interaction.user.mention} is looking for a TCG opponent",
+        view=view,
+    )
+    view.message_id = (await interaction.original_response()).id
+    CHALLENGES[interaction.channel_id] = (
+        view.message_id,
+        interaction.user.id,
+        interaction.user.display_name,
+    )
 
 
 market_group = app_commands.Group(name="market", description="stock market commands")

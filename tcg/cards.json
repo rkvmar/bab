@@ -1,0 +1,919 @@
+[
+  {
+    "id": 0,
+    "name": "fuel",
+    "kind": "resource",
+    "cost": {},
+    "actions": [],
+    "image": "tcg/cards/card_00.png"
+  },
+  {
+    "id": 1,
+    "name": "algae",
+    "kind": "resource",
+    "cost": {},
+    "actions": [],
+    "image": "tcg/cards/card_01.png"
+  },
+  {
+    "id": 2,
+    "name": "coral",
+    "kind": "resource",
+    "cost": {},
+    "actions": [],
+    "image": "tcg/cards/card_02.png"
+  },
+  {
+    "id": 3,
+    "name": "100 Wildhats",
+    "kind": "team",
+    "cost": {},
+    "image": "tcg/cards/card_03.png",
+    "robots": [
+      {
+        "name": "Nautilus",
+        "robot_id": 4,
+        "cost": {
+          "coral": 2
+        }
+      },
+      {
+        "name": "Lobert",
+        "robot_id": 5,
+        "cost": {
+          "fuel": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Nautilus",
+    "kind": "robot",
+    "cost": {
+      "coral": 2
+    },
+    "actions": [
+      {
+        "name": "Corral",
+        "text": "Draw 2 cards",
+        "cost": {
+          "coral": 1
+        }
+      },
+      {
+        "name": "Quarrel",
+        "text": "Steal a random card from an opponent",
+        "cost": {
+          "coral": 2
+        }
+      }
+    ],
+    "image": "tcg/cards/card_04.png"
+  },
+  {
+    "id": 5,
+    "name": "Lobert",
+    "kind": "robot",
+    "cost": {
+      "fuel": 1
+    },
+    "actions": [
+      {
+        "name": "Literally just an intake",
+        "text": "Use any card as a fuel for any other ability",
+        "cost": {
+          "fuel": 1
+        }
+      },
+      {
+        "name": "Defense Bot",
+        "text": "Discard any opponent bot",
+        "cost": {
+          "fuel": 3
+        }
+      }
+    ],
+    "image": "tcg/cards/card_05.png"
+  },
+  {
+    "id": 6,
+    "name": "253 Boba Bots",
+    "kind": "team",
+    "cost": {},
+    "image": "tcg/cards/card_06.png",
+    "robots": [
+      {
+        "name": "Mana-TEA",
+        "robot_id": 7,
+        "cost": {
+          "coral": 1
+        }
+      },
+      {
+        "name": "In-TEA-ana Jones",
+        "robot_id": 8,
+        "cost": {
+          "fuel": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Mana-TEA",
+    "kind": "robot",
+    "cost": {
+      "coral": 1
+    },
+    "actions": [
+      {
+        "name": "Ascend",
+        "text": "Score all coral placed on this card for 2 points each",
+        "cost": {}
+      },
+      {
+        "name": "Descend",
+        "text": "Place a coral on this card",
+        "cost": {
+          "coral": 1
+        }
+      }
+    ],
+    "image": "tcg/cards/card_07.png"
+  },
+  {
+    "id": 8,
+    "name": "In-TEA-ana Jones",
+    "kind": "robot",
+    "cost": {
+      "fuel": 1
+    },
+    "actions": [
+      {
+        "name": "Shoot",
+        "text": "Score 2 points",
+        "cost": {
+          "fuel": 1
+        }
+      },
+      {
+        "name": "Event Winner",
+        "text": "Swap any of your other robots for one with a higher cost",
+        "cost": {
+          "fuel": 2
+        }
+      }
+    ],
+    "image": "tcg/cards/card_08.png"
+  },
+  {
+    "id": 9,
+    "name": "254 Cheesy Poofs",
+    "kind": "team",
+    "cost": {},
+    "image": "tcg/cards/card_09.png",
+    "robots": [
+      {
+        "name": "Undertow",
+        "robot_id": 10,
+        "cost": {
+          "coral": 2,
+          "algae": 1
+        }
+      },
+      {
+        "name": "Overload",
+        "robot_id": 11,
+        "cost": {
+          "fuel": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Undertow",
+    "kind": "robot",
+    "cost": {
+      "coral": 2,
+      "algae": 1
+    },
+    "actions": [
+      {
+        "name": "Autonomous",
+        "text": "Flip 4 coins. Score 3 points for every heads.",
+        "cost": {
+          "coral": 2
+        }
+      },
+      {
+        "name": "Fill the Barge",
+        "text": "Score 5 points for each robot on the field whose cost includes",
+        "cost": {
+          "algae": 3
+        }
+      }
+    ],
+    "image": "tcg/cards/card_10.png"
+  },
+  {
+    "id": 11,
+    "name": "Overload",
+    "kind": "robot",
+    "cost": {
+      "fuel": 3
+    },
+    "actions": [
+      {
+        "name": "Unload",
+        "text": "Score 4 points for each fuel used on this ability",
+        "cost": {
+          "fuel": 1
+        }
+      },
+      {
+        "name": "Trendsetter",
+        "text": "Score 5 points for each trench dumper on the field",
+        "cost": {
+          "fuel": 3
+        }
+      }
+    ],
+    "image": "tcg/cards/card_11.png"
+  },
+  {
+    "id": 12,
+    "name": "604 Quixilver",
+    "kind": "team",
+    "cost": {},
+    "image": "tcg/cards/card_12.png",
+    "robots": [
+      {
+        "name": "The Flush",
+        "robot_id": 13,
+        "cost": {
+          "coral": 2
+        }
+      },
+      {
+        "name": "Quixshot",
+        "robot_id": 14,
+        "cost": {
+          "coral": 2
+        }
+      },
+      {
+        "name": "Top Loader",
+        "robot_id": 15,
+        "cost": {
+          "fuel": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "The Flush",
+    "kind": "robot",
+    "cost": {
+      "coral": 2
+    },
+    "actions": [
+      {
+        "name": "Quick Cycles",
+        "text": "Score 7 points",
+        "cost": {
+          "coral": 2
+        }
+      },
+      {
+        "name": "Oops! All Coral (passive)",
+        "text": "Score 1 point for every ability you use with a cost that includes algae",
+        "cost": {}
+      }
+    ],
+    "image": "tcg/cards/card_13.png"
+  },
+  {
+    "id": 14,
+    "name": "Quixshot",
+    "kind": "robot",
+    "cost": {
+      "coral": 2
+    },
+    "actions": [
+      {
+        "name": "Coral Shot",
+        "text": "Score 2 points, plus 1 for every coral on this card",
+        "cost": {
+          "coral": 1
+        }
+      },
+      {
+        "name": "Fine Tune",
+        "text": "You may place a coral on this card",
+        "cost": {
+          "coral": 2
+        }
+      }
+    ],
+    "image": "tcg/cards/card_14.png"
+  },
+  {
+    "id": 15,
+    "name": "Top Loader",
+    "kind": "robot",
+    "cost": {
+      "fuel": 2
+    },
+    "actions": [
+      {
+        "name": "Refrigerator",
+        "text": "Draw 2 cards",
+        "cost": {
+          "fuel": 1
+        }
+      },
+      {
+        "name": "Dye Rotor",
+        "text": "Discard your entire hand. Then, score that many points.",
+        "cost": {
+          "fuel": 2
+        }
+      }
+    ],
+    "image": "tcg/cards/card_15.png"
+  },
+  {
+    "id": 16,
+    "name": "841 Biomechs",
+    "kind": "team",
+    "cost": {},
+    "image": "tcg/cards/card_16.png",
+    "robots": [
+      {
+        "name": "Ceto",
+        "robot_id": 17,
+        "cost": {
+          "coral": 2
+        }
+      },
+      {
+        "name": "Kaos",
+        "robot_id": 18,
+        "cost": {
+          "fuel": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Ceto",
+    "kind": "robot",
+    "cost": {
+      "coral": 2
+    },
+    "actions": [
+      {
+        "name": "Offseason Comp",
+        "text": "Play any robot with a cost of 2 game pieces for free",
+        "cost": {
+          "coral": 1
+        }
+      },
+      {
+        "name": "Alliance",
+        "text": "Discard any number of robot cards to score 3 points for each",
+        "cost": {
+          "coral": 2
+        }
+      }
+    ],
+    "image": "tcg/cards/card_17.png"
+  },
+  {
+    "id": 18,
+    "name": "Kaos",
+    "kind": "robot",
+    "cost": {
+      "fuel": 2
+    },
+    "actions": [
+      {
+        "name": "BIO WHAT",
+        "text": "Play any number of cards on top of this card",
+        "cost": {
+          "fuel": 1
+        }
+      },
+      {
+        "name": "BIO MECHS",
+        "text": "Score 1 point for every card on this card, then discard them.",
+        "cost": {
+          "fuel": 1
+        }
+      }
+    ],
+    "image": "tcg/cards/card_18.png"
+  },
+  {
+    "id": 19,
+    "name": "1072 Harker Robotics",
+    "kind": "team",
+    "cost": {},
+    "image": "tcg/cards/card_19.png",
+    "robots": [
+      {
+        "name": "Urchin",
+        "robot_id": 20,
+        "cost": {
+          "coral": 2
+        }
+      },
+      {
+        "name": "Kirby",
+        "robot_id": 21,
+        "cost": {
+          "fuel": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Urchin",
+    "kind": "robot",
+    "cost": {
+      "coral": 2
+    },
+    "actions": [
+      {
+        "name": "Perfect Offseason",
+        "text": "Double the points your alliance scores this turn",
+        "cost": {
+          "algae": 1,
+          "coral": 1
+        }
+      },
+      {
+        "name": "Deep Climb",
+        "text": "Score 12 points, but this robot is disabled for the rest of the match",
+        "cost": {
+          "coral": 1
+        }
+      }
+    ],
+    "image": "tcg/cards/card_20.png"
+  },
+  {
+    "id": 21,
+    "name": "Kirby",
+    "kind": "robot",
+    "cost": {
+      "fuel": 2
+    },
+    "actions": [
+      {
+        "name": "Steal",
+        "text": "Steal a random card from an opponent",
+        "cost": {
+          "fuel": 2
+        }
+      },
+      {
+        "name": "Good Driving (passive)",
+        "text": "If your opponent tries to disable or block this robot, it will fail",
+        "cost": {}
+      }
+    ],
+    "image": "tcg/cards/card_21.png"
+  },
+  {
+    "id": 23,
+    "name": "4904 Bot-Provoking",
+    "kind": "team",
+    "cost": {},
+    "image": "tcg/cards/card_23.png",
+    "robots": [
+      {
+        "name": "Coraline",
+        "robot_id": 24,
+        "cost": {
+          "coral": 1
+        }
+      },
+      {
+        "name": "Confuelcius",
+        "robot_id": 25,
+        "cost": {
+          "fuel": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Coraline",
+    "kind": "robot",
+    "cost": {
+      "coral": 1
+    },
+    "actions": [
+      {
+        "name": "Attack",
+        "text": "Score 2 points",
+        "cost": {
+          "coral": 1
+        }
+      },
+      {
+        "name": "Defend",
+        "text": "Prevent any opponent robot from using actions next turn",
+        "cost": {
+          "coral": 2
+        }
+      }
+    ],
+    "image": "tcg/cards/card_24.png"
+  },
+  {
+    "id": 25,
+    "name": "Confuelcius",
+    "kind": "robot",
+    "cost": {
+      "fuel": 1
+    },
+    "actions": [
+      {
+        "name": "Tag Team",
+        "text": "Swap this robot in for any robot on your alliance",
+        "cost": {
+          "fuel": 1
+        }
+      },
+      {
+        "name": "Climb",
+        "text": "Score 15 points, but this robot is disabled for the rest of the match",
+        "cost": {
+          "fuel": 1
+        }
+      }
+    ],
+    "image": "tcg/cards/card_25.png"
+  },
+  {
+    "id": 26,
+    "name": "5700 SOTA Cyberdragons",
+    "kind": "team",
+    "cost": {},
+    "image": "tcg/cards/card_26.png",
+    "robots": [
+      {
+        "name": "Nessie",
+        "robot_id": 27,
+        "cost": {
+          "algae": 1
+        }
+      },
+      {
+        "name": "Tiamat",
+        "robot_id": 28,
+        "cost": {
+          "fuel": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Nessie",
+    "kind": "robot",
+    "cost": {
+      "algae": 1
+    },
+    "actions": [
+      {
+        "name": "De-Algify",
+        "text": "You may immediately use an ability of another robot on your alliance whose cost includes coral for free",
+        "cost": {
+          "algae": 1
+        }
+      },
+      {
+        "name": "Barge Scoring",
+        "text": "Score 3 points",
+        "cost": {
+          "algae": 1
+        }
+      }
+    ],
+    "image": "tcg/cards/card_27.png"
+  },
+  {
+    "id": 28,
+    "name": "Tiamat",
+    "kind": "robot",
+    "cost": {
+      "fuel": 1
+    },
+    "actions": [
+      {
+        "name": "Zone Defense",
+        "text": "Next turn, each of your opponent's robots' abilities costs an additional game piece to activate",
+        "cost": {
+          "fuel": 1
+        }
+      },
+      {
+        "name": "Steal",
+        "text": "Your opponent loses 2 points and you score 2 points",
+        "cost": {
+          "fuel": 1
+        }
+      }
+    ],
+    "image": "tcg/cards/card_28.png"
+  },
+  {
+    "id": 29,
+    "name": "5940 BREAD",
+    "kind": "team",
+    "cost": {},
+    "image": "tcg/cards/card_29.png",
+    "robots": [
+      {
+        "name": "Taiyaki",
+        "robot_id": 30,
+        "cost": {
+          "coral": 2,
+          "algae": 1
+        }
+      },
+      {
+        "name": "Croquembouche",
+        "robot_id": 31,
+        "cost": {
+          "fuel": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Taiyaki",
+    "kind": "robot",
+    "cost": {
+      "coral": 2,
+      "algae": 1
+    },
+    "actions": [
+      {
+        "name": "Quick Cycles",
+        "text": "Score 7 points",
+        "cost": {
+          "coral": 2
+        }
+      },
+      {
+        "name": "Algae Yeet",
+        "text": "Flip a coin. If heads, place an algae from your hand on this card. If tails, score 2 points for each algae on this card.",
+        "cost": {
+          "algae": 1
+        }
+      }
+    ],
+    "image": "tcg/cards/card_30.png"
+  },
+  {
+    "id": 31,
+    "name": "Croquembouche",
+    "kind": "robot",
+    "cost": {
+      "fuel": 2
+    },
+    "actions": [
+      {
+        "name": "Double Turret",
+        "text": "Score 5 points",
+        "cost": {
+          "fuel": 1
+        }
+      },
+      {
+        "name": "Rebuild to Lemon Puff",
+        "text": "",
+        "cost": {
+          "fuel": 2
+        }
+      }
+    ],
+    "image": "tcg/cards/card_31.png"
+  },
+  {
+    "id": 32,
+    "name": "Lemon Puff",
+    "kind": "robot",
+    "cost": {
+      "fuel": 2
+    },
+    "actions": [
+      {
+        "name": "Unload",
+        "text": "Score 4 points for every fuel used on this ability",
+        "cost": {
+          "fuel": 1
+        }
+      },
+      {
+        "name": "Expand",
+        "text": "Draw +1 card next turn",
+        "cost": {
+          "fuel": 1
+        }
+      }
+    ],
+    "image": "tcg/cards/card_32.png"
+  },
+  {
+    "id": 33,
+    "name": "8793 Pumpkin Bots",
+    "kind": "team",
+    "cost": {},
+    "image": "tcg/cards/card_33.png",
+    "robots": [
+      {
+        "name": "Bull Shark",
+        "robot_id": 34,
+        "cost": {
+          "coral": 1
+        }
+      },
+      {
+        "name": "Rambo",
+        "robot_id": 35,
+        "cost": {
+          "fuel": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Bull Shark",
+    "kind": "robot",
+    "cost": {
+      "coral": 1
+    },
+    "actions": [
+      {
+        "name": "L1 Demon",
+        "text": "Score 2 points, then immediately draw 1 card",
+        "cost": {
+          "coral": 1
+        }
+      },
+      {
+        "name": "Alliance Captain",
+        "text": "Play another robot from your hand for free",
+        "cost": {
+          "coral": 2
+        }
+      }
+    ],
+    "image": "tcg/cards/card_34.png"
+  },
+  {
+    "id": 35,
+    "name": "Rambo",
+    "kind": "robot",
+    "cost": {
+      "fuel": 1,
+      "coral": 1
+    },
+    "actions": [
+      {
+        "name": "Shoot on the move",
+        "text": "Play all the fuel in your hand, scoring 2 points each. Then, draw cards until you draw a fuel",
+        "cost": {
+          "fuel": 0
+        }
+      }
+    ],
+    "image": "tcg/cards/card_35.png"
+  },
+  {
+    "id": 37,
+    "name": "Alejandro",
+    "kind": "human",
+    "cost": {},
+    "actions": [
+      {
+        "name": "Mafia Homework",
+        "text": "Discard a game piece to \"break\". Neither player can use that game piece during their next turn",
+        "cost": {}
+      }
+    ],
+    "image": "tcg/cards/card_37.png"
+  },
+  {
+    "id": 39,
+    "name": "Adarsh",
+    "kind": "human",
+    "cost": {},
+    "actions": [
+      {
+        "name": "LARP",
+        "text": "Use any ability from a robot on an opposing alliance, paying its normal cost. Then, discard this card.",
+        "cost": {}
+      }
+    ],
+    "image": "tcg/cards/card_39.png"
+  },
+  {
+    "id": 41,
+    "name": "Ian",
+    "kind": "human",
+    "cost": {},
+    "actions": [
+      {
+        "name": "Uno Reverse",
+        "text": "When an opponent tries to get points next turn, you get the points instead.",
+        "cost": {
+          "coral": 2
+        }
+      }
+    ],
+    "image": "tcg/cards/card_41.png"
+  },
+  {
+    "id": 42,
+    "name": "Kabir",
+    "kind": "human",
+    "cost": {},
+    "actions": [
+      {
+        "name": "Kabackread",
+        "text": "Remove any robot from play, paying the cost to play it",
+        "cost": {}
+      }
+    ],
+    "image": "tcg/cards/card_42.png"
+  },
+  {
+    "id": 43,
+    "name": "Emiliano",
+    "kind": "human",
+    "cost": {},
+    "actions": [
+      {
+        "name": "Alliance",
+        "text": "Play two robots at a time for the cost of one",
+        "cost": {
+          "any": 1
+        }
+      }
+    ],
+    "image": "tcg/cards/card_43.png"
+  },
+  {
+    "id": 44,
+    "name": "Davtak",
+    "kind": "human",
+    "cost": {},
+    "actions": [
+      {
+        "name": "Confusion",
+        "text": "Swap any two robots on the field",
+        "cost": {
+          "any": 1
+        }
+      }
+    ],
+    "image": "tcg/cards/card_44.png"
+  },
+  {
+    "id": 45,
+    "name": "Faye",
+    "kind": "human",
+    "cost": {},
+    "actions": [
+      {
+        "name": "Happy Birthday",
+        "text": "Put any game piece in your hand as a gift",
+        "cost": {
+          "any": 1
+        }
+      },
+      {
+        "name": "@ everyone",
+        "text": "Draw cards until you get a Human Player",
+        "cost": {
+          "any": 1
+        }
+      }
+    ],
+    "image": "tcg/cards/card_45.png"
+  }
+]
